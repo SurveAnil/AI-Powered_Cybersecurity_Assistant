@@ -1,16 +1,53 @@
-# flutter_app
+# Flutter App – AI Cybersecurity Assistant
 
-A new Flutter project.
+Flutter mobile client for the AI-Powered Cybersecurity Assistant.
 
-## Getting Started
+Features:
 
-This project is a starting point for a Flutter application.
+- Chat UI with an AI security assistant.
+- Clickable URLs/IPs that trigger threat analysis.
+- Tabs for **AI Chatbot**, **Device Scanner**, and **URL/IP Checker**.
 
-A few resources to get you started if this is your first Flutter project:
+## Backend connection
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+The app talks to the backend via the `API_BASE_URL` compile-time constant in `lib/services/api_service.dart`:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```dart
+static const String baseUrl = String.fromEnvironment(
+  'API_BASE_URL',
+  defaultValue: 'http://10.0.2.2:5000/api',
+);
+```
+
+You must pass `API_BASE_URL` when running or building:
+
+```bash
+# Local dev against backend on emulator
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000/api
+
+# Against Render backend
+flutter run --dart-define=API_BASE_URL=https://<service>.onrender.com/api
+```
+
+## Build APK
+
+```bash
+cd flutter_app
+flutter clean
+flutter pub get
+
+flutter build apk --release \
+  --dart-define=API_BASE_URL=https://<service>.onrender.com/api
+```
+
+The APK will be in `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Tests
+
+Run Flutter tests:
+
+```bash
+flutter test
+```
+
+This covers basic widget rendering and the URL/IP detection regex used in the chat screen.
